@@ -1,243 +1,91 @@
-# Portfolio – Angular & Spring Boot
+# Portfolio – Angular
 
-<p align="center">
-
-<img src="https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white" />
-<img src="https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white" />
-<img src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white" />
-<img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/Flyway-Migrations-CC0200" />
-<img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" />
-<img src="https://img.shields.io/badge/Render-Backend-000000" />
-<img src="https://img.shields.io/badge/Vercel-Frontend-000000?logo=vercel" />
-<img src="https://img.shields.io/badge/Supabase-Database-3ECF8E?logo=supabase&logoColor=white" />
-
+<p>
+  <img src="https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white" alt="Angular 21" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.9" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel" alt="Deployed on Vercel" />
 </p>
 
----
+My personal portfolio as a junior Full-Stack developer (Angular / Spring Boot), built during my career change.
 
-# 🚀 Live Demo
+🌐 **Live demo:** https://portfolio-a-wine.vercel.app
 
-🌐 **Application**
+![Home page](assets/home.png)
 
-https://portfolio-a-wine.vercel.app
+## ✨ Features
 
-🔗 **REST API**
+- Responsive interface (mobile, tablet, desktop)
+- Home page with About, Skills, Projects and Contact sections
+- Project detail pages using slug routing (`/projects/:slug`)
+- "Project not found" state for unknown slugs
+- Standalone Angular components
 
-https://portfolio-a-8yeu.onrender.com
+## 🏗 Architecture
 
-📦 **Repository**
+The portfolio is a front-end only Angular application. Project content is stored in a typed TypeScript file, `front/src/app/data/projects.ts`.
 
-https://github.com/CedricCampagne/portfolio-A
+### Why no backend?
 
----
+The first version loaded projects from a Spring Boot REST API backed by PostgreSQL. On free hosting, the API took too long to wake up, so visitors had to wait before seeing any project.
 
-# 📖 About
+Since this content rarely changes, I moved it into the front-end: the site is faster, simpler to maintain and has fewer moving parts.
 
-This project is my personal portfolio developed during my transition into Full-Stack Development.
+My Spring Boot work can be seen in the projects below.
 
-Rather than building a simple static website, I wanted to create a complete modern web application using the technologies I am targeting professionally: **Angular** and **Spring Boot**.
+## 📂 Featured Projects
 
-The application follows a real frontend/backend architecture where the Angular client communicates with a REST API developed with Spring Boot, while the data is stored in a PostgreSQL database.
+| Project | Stack | Links |
+| ------- | ----- | ----- |
+| Site auteur | Angular, Spring Boot, Spring Security, PostgreSQL | [Code](https://github.com/CedricCampagne/site-auteur-A) · [Demo](https://site-auteur-a.vercel.app/) |
+| Shopping Recipes | Angular, Spring Boot, JWT, PostgreSQL | [Code](https://github.com/CedricCampagne/shopping-recipes) · [Demo](https://shopping-recipes-six.vercel.app/) |
 
-The project also allowed me to gain practical experience deploying a complete application in the cloud using modern deployment platforms.
-
----
-
-# ✨ Features
-
-* Responsive interface
-* Dynamic projects loaded from a REST API
-* Project detail pages using slug routing
-* Standalone Angular components
-* REST API built with Spring Boot
-* PostgreSQL persistence
-* Database versioning with Flyway
-* Environment management (Development / Production)
-* Full cloud deployment
-
----
-
-# 🏗 Architecture
+## 🗂 Project Structure
 
 ```text
-                   Angular
-                  (Vercel)
-
-                      │
-                HTTP / REST
-
-                      ▼
-
-          Spring Boot REST API
-                (Render)
-
-                      │
-             Spring Data JPA
-
-                      ▼
-
-         PostgreSQL Database
-              (Supabase)
+front/
+├── public/                 # Images and icons
+└── src/app/
+    ├── data/               # Projects content
+    ├── home/               # Home page and its sections
+    ├── projects/           # Models and project detail page
+    └── shared/components/  # Header and footer
 ```
 
----
+## ⚙ Running Locally
 
-# 🛠 Tech Stack
-
-| Layer               | Technologies                         |
-| ------------------- | ------------------------------------ |
-| Frontend            | Angular 21, TypeScript, Tailwind CSS |
-| Backend             | Spring Boot 4, Java 21               |
-| Database            | PostgreSQL                           |
-| ORM                 | Spring Data JPA                      |
-| Database Migrations | Flyway                               |
-| Build Tool          | Maven                                |
-| Backend Deployment  | Render (Docker)                      |
-| Frontend Deployment | Vercel                               |
-| Database Hosting    | Supabase                             |
-| Version Control     | Git & GitHub                         |
-
----
-
-# 📂 Project Structure
-
-```text
-portfolio-A/
-
-├── api/
-│   ├── config/
-│   ├── controller/
-│   ├── dto/
-│   ├── entity/
-│   ├── mapper/
-│   ├── repository/
-│   ├── service/
-│   └── ...
-
-├── front/
-│   ├── src/
-│   ├── app/
-│   ├── components/
-│   ├── pages/
-│   └── ...
-
-└── README.md
-```
-
----
-
-# 📸 Screenshots
-
-## Home Page
-
-> *(Add a screenshot in `assets/home.png`)*
-
-```markdown
-![Home](assets/home.png)
-```
-
----
-
-## Project Details
-
-> *(Add a screenshot in `assets/project-details.png`)*
-
-```markdown
-![Project Details](assets/project-details.png)
-```
-
----
-
-# ⚙ Running Locally
-
-## Clone the repository
+Requirements: Node.js (20.19+, 22.12+ or 24+) and npm.
 
 ```bash
 git clone https://github.com/CedricCampagne/portfolio-A.git
-```
-
----
-
-## Frontend
-
-```bash
-cd front
+cd portfolio-A/front
 npm install
-ng serve
+npm start
 ```
 
-Application available at:
+The application is available at http://localhost:4200.
 
-```text
-http://localhost:4200
-```
-
----
-
-## Backend
-
-Configure the following environment variables:
-
-```text
-DB_URL
-DB_USERNAME
-DB_PASSWORD
-```
-
-Run the application:
+Production build:
 
 ```bash
-cd api
-./mvnw spring-boot:run
+npm run build
 ```
 
-API available at:
+## ➕ Adding a Project
 
-```text
-http://localhost:8080
-```
+1. Add the image to `front/public/images/`.
+2. Add an object to `front/src/app/data/projects.ts`, following the `Project` interface.
+3. Use a unique `id` and `slug`.
 
----
+## 🚀 Future Improvements
 
-# 📚 What I Learned
+- Additional projects
+- Improved animations and UI
+- Enhanced accessibility
+- Performance optimizations
 
-This project helped me strengthen my skills in:
+## 👨‍💻 Author
 
-* Angular Standalone Components
-* TypeScript
-* Java
-* Spring Boot
-* REST API design
-* Spring Data JPA
-* PostgreSQL
-* Flyway database migrations
-* Docker
-* Environment configuration
-* CORS configuration
-* Git workflow
-* Full-stack application deployment
-* Cloud hosting with Vercel, Render and Supabase
+**Cédric Campagne**, Junior Full-Stack Developer
 
----
-
-# 🚀 Future Improvements
-
-Planned improvements include:
-
-* Additional projects
-* Improved animations and UI
-* Enhanced accessibility
-* Performance optimizations
-* Admin interface for content management
-* Additional portfolio sections
-
----
-
-# 👨‍💻 Author
-
-**Cédric Campagne**
-
-Junior Full-Stack Developer
-
-This portfolio showcases my learning journey and my ability to design, build and deploy a modern full-stack application using Angular, Spring Boot and PostgreSQL.
+[GitHub](https://github.com/CedricCampagne) · [LinkedIn](https://www.linkedin.com/in/c%C3%A9driccampagne/)
