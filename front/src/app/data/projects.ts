@@ -63,11 +63,11 @@ export const projects: Project[] = [
         id: 2,
         name: "Shopping Recipes",
         slug: "shopping-recipes",
-        image: "/images/shopping-recipes.png",
+        image: "/images/shopping-list.webp",
         description:
             "Application Full Stack développée avec Angular et Spring Boot permettant de gérer des recettes, des ingrédients et de générer automatiquement des listes de courses adaptées au nombre de portions.",
         github: "https://github.com/CedricCampagne/shopping-recipes",
-        demo: null,
+        demo: "https://shopping-recipes-six.vercel.app/",
         createdAt: "2026-11-09",
         techs: [
             { id: 1, tech: "Angular" },
